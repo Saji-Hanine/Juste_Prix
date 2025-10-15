@@ -49,7 +49,7 @@ def juste_prix(essai_max):
             "tentatives utilisées.\033[0m"
         )
 
-    rejouer = input("\033[1;34mOn rejoue ? (oui/non) : \033[0m").strip().lower()
+    rejouer = input("\033[1;34mOn rejoue ? (oui/non) :\033[0m").strip().lower()
     if rejouer == "oui":
         juste_prix(essai_max)
     else:
