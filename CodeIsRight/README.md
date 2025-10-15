@@ -11,6 +11,9 @@ Le joueur doit deviner un nombre choisi aléatoirement entre 1 et 100 en un nomb
 - Indication si le nombre à deviner est **plus grand** ou **plus petit**
 - Messages colorés (ANSI) pour une meilleure expérience
 - Option pour rejouer à la fin de la partie
+- **Mode difficile** : seulement 5 tentatives
+- **Choix de la plage de nombres** : possibilité de définir une borne minimale et maximale
+- **Score cumulatif** : suivi des victoires et défaites sur plusieurs manches
 
 ---
 
@@ -29,17 +32,14 @@ Aucune dépendance externe n’est nécessaire : le script utilise uniquement la
 
 Clonez le projet depuis le repo:
 
-```bash
+```
 git clone git@rendu-git.etna-alternance.net:module-10132/activity-54129/group-1062712.git CodeIsRight
 cd CodeIsRight/CodeIsRight
 ```
-
 ---
-
-## Execution
-
-Pour exécuter le projet il suffit de taper :
+## Exécution
+Pour exécuter le projet il suffit de taper la commande suivante :
 ```
 python3 juste_prix.py
 ```
-Et voila vous pouvez maintenant jouer !
+Et voila à vous de jouez !
