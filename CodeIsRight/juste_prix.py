@@ -5,15 +5,15 @@ __author__ = "hanine_s"
 import random
 
 
-def juste_prix(essai_max):
+def juste_prix(essai_max, borne_min, borne_max):
     """On cree la fonction du jeu."""
     print("\033[1;35mSalam le reuf, bienvenue au Juste Prix !\033[0m")
     print(
-        "\033[1;34mJ'ai choisi un nombre entre 1 et 100. "
+        f"\033[1;34mJ'ai choisi un nombre entre {borne_min} et {borne_max}. "
         "Essaye de le deviner\033[0m"
     )
 
-    nombre_a_trouver = random.randint(1, 100)
+    nombre_a_trouver = random.randint(borne_min, borne_max)
     essai = 0
 
     while essai < essai_max:
@@ -29,10 +29,10 @@ def juste_prix(essai_max):
 
         essai += 1
 
-        if proposition < 1 or proposition > 100:
+        if proposition < borne_min or proposition > borne_max:
             print(
-                "\033[1;31mErreur : le nombre doit être compris "
-                "entre 1 et 100.\033[0m"
+                f"\033[1;31mErreur : le nombre doit être compris "
+                f"entre {borne_min} et {borne_max}.\033[0m"
             )
             continue
 
@@ -49,9 +49,9 @@ def juste_prix(essai_max):
             "tentatives utilisées.\033[0m"
         )
 
-    rejouer = input("\033[1;34mOn rejoue ? (oui/non) :\033[0m").strip().lower()
+    rejouer = input("\033[1;34mOn rejoue ? (oui/non) : \033[0m").strip().lower()
     if rejouer == "oui":
-        juste_prix(essai_max)
+        juste_prix(essai_max, borne_min, borne_max)
     else:
         print(
             "\033[1;91mH\033[1;92ma\033[1;93ms\033[1;94mt\033[1;95ma "
@@ -67,9 +67,27 @@ if __name__ == "__main__":
             "\033[1;34mTu veux tester le mode difficile ? (oui/non) : \033[0m"
         ).strip().lower()
         if choix == "oui":
-            juste_prix(5)
+            essai_max = 5
         else:
-            juste_prix(10)
+            essai_max = 10
+
+        try:
+            borne_min = int(
+                input("\033[1;34mChoisis la borne minimale : \033[0m")
+            )
+            borne_max = int(
+                input("\033[1;34mChoisis la borne maximale : \033[0m")
+            )
+            if borne_min >= borne_max:
+                print(
+                    "\033[1;31mErreur : la borne minimale doit être inférieure "
+                    "à la maximale.\033[0m"
+                )
+            else:
+                juste_prix(essai_max, borne_min, borne_max)
+        except ValueError:
+            print("\033[1;31mErreur : entre uniquement des nombres valides.\033[0m")
+
     except KeyboardInterrupt:
         print(
             "\n"
