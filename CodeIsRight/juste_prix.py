@@ -5,7 +5,7 @@ __author__ = "hanine_s"
 import random
 
 
-def juste_prix():
+def juste_prix(essai_max):
     """On cree la fonction du jeu."""
     print("\033[1;35mSalam le reuf, bienvenue au Juste Prix !\033[0m")
     print(
@@ -15,14 +15,13 @@ def juste_prix():
 
     nombre_a_trouver = random.randint(1, 100)
     essai = 0
-    essai_max = 10
 
     while essai < essai_max:
         try:
             prompt = (
-                "\033[1;33mTentatives {}/10 \n"
+                f"\033[1;33mTentatives {essai + 1}/{essai_max} \n"
                 "Entre ta proposition :\033[0m"
-            ).format(essai + 1)
+            )
             proposition = int(input(prompt))
         except ValueError:
             print("\033[1;31mErreur : Entre un nombre entier.\033[0m")
@@ -45,11 +44,14 @@ def juste_prix():
             print("\033[1;32mC'est gagné !\033[0m")
             break
     else:
-        print(f"\033[1;35mTa perdu HAHAHHAHAHAHAHA {essai}/10\033[0m")
+        print(
+            f"\033[1;35mTu as perdu, {essai}/{essai_max} "
+            "tentatives utilisées.\033[0m"
+        )
 
     rejouer = input("\033[1;34mOn rejoue ? (oui/non) : \033[0m").strip().lower()
     if rejouer == "oui":
-        juste_prix()
+        juste_prix(essai_max)
     else:
         print(
             "\033[1;91mH\033[1;92ma\033[1;93ms\033[1;94mt\033[1;95ma "
@@ -61,7 +63,13 @@ def juste_prix():
 
 if __name__ == "__main__":
     try:
-        juste_prix()
+        choix = input(
+            "\033[1;34mTu veux tester le mode difficile ? (oui/non) : \033[0m"
+        ).strip().lower()
+        if choix == "oui":
+            juste_prix(5)
+        else:
+            juste_prix(10)
     except KeyboardInterrupt:
         print(
             "\n"
